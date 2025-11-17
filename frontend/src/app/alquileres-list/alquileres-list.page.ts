@@ -14,7 +14,7 @@ export class AlquileresListPage implements OnInit {
   cargando = false;
   error?: string;
 
-  readonly IMG_BASE = 'http://localhost:8080/images/';
+  readonly IMG_BASE = 'http://100.72.215.29:8080/images/';
 
   constructor(
     private alquilerSrv: AlquilerService,

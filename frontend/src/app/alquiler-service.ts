@@ -1,21 +1,23 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface Alquiler {
-  id?: number;                     // <- opcional
-  clienteId: number | null;        // <- permite null al crear
-  peliculaId: number | null;       // <- permite null al crear
+  id?: number;                     // opcional
+  clienteId: number | null;        // permite null al crear
+  peliculaId: number | null;       // permite null al crear
   fecha_inicio: string;            // ISO string
   fecha_fin: string | null;        // puede estar sin cerrar
-  precio?: number;                 // <- opcional
+  precio?: number;                 // opcional
   Cliente?: { id: number; nombre: string } | null;
   Pelicula?: { id: number; titulo: string } | null;
 }
 
 @Injectable({ providedIn: 'root' })
 export class AlquilerService {
-  private apiUrl = 'http://localhost:8080/api/alquileres';
+  // 👉 apunta al backend en Ubuntu
+  private apiUrl = `${environment.apiUrl}/alquileres`;
 
   constructor(private http: HttpClient) {}
 

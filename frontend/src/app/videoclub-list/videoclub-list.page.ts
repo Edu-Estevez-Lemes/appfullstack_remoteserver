@@ -17,7 +17,7 @@ export class VideoclubListPage implements OnInit {
   error?: string;
 
   // Base URL de imágenes del backend
-  readonly IMG_BASE = 'http://localhost:8080/images/';
+  readonly IMG_BASE = 'http://100.72.215.29:8080/images/';
 
   constructor(
     private peliculasApi: PeliculaService,

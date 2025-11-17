@@ -17,7 +17,7 @@ export class ClientesListPage implements OnInit {
   error?: string;
 
   // Base de imágenes
-  readonly IMG_BASE = 'http://localhost:8080/images/';
+  readonly IMG_BASE = 'http://100.72.215.29:8080/images/';
 
   constructor(
     private clientesApi: ClienteService,

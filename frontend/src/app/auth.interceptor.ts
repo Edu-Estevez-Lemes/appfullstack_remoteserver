@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import {
-  HttpEvent,
-  HttpHandler,
   HttpInterceptor,
-  HttpRequest
+  HttpRequest,
+  HttpHandler,
+  HttpEvent
 } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
@@ -16,16 +16,26 @@ export class AuthInterceptor implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
+
     const token = this.auth.getToken();
 
-    // Solo añadimos header a peticiones contra nuestro backend
-    if (token && req.url.startsWith('http://localhost:8080/api/')) {
-      const authReq = req.clone({
-        setHeaders: { Authorization: `Bearer ${token}` }
-      });
-      return next.handle(authReq);
+    // Si no hay token, seguimos tal cual
+    if (!token) {
+      return next.handle(req);
     }
 
-    return next.handle(req);
+    // Opcional: no añadir token a login/register si no quieres
+    if (req.url.endsWith('/auth/login') || req.url.endsWith('/auth/register')) {
+      return next.handle(req);
+    }
+
+    // Clonamos la request añadiendo Authorization: Bearer <token>
+    const authReq = req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    return next.handle(authReq);
   }
 }

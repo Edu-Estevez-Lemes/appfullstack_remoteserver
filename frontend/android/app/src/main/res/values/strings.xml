@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TapeLab</string>
+    <string name="title_activity_main">TapeLab</string>
+    <string name="package_name">es.eduardo.tapelab</string>
+    <string name="custom_url_scheme">es.eduardo.tapelab</string>
+</resources>

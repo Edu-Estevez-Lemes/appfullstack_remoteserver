@@ -1,18 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface Cliente {
   id?: number;
   nombre: string;
   email: string;
   telefono: string;
-  imagen?: string;   // ✅ Añadido: la imagen del cliente
+  imagen?: string;   // imagen del cliente
 }
 
 @Injectable({ providedIn: 'root' })
 export class ClienteService {
-  private apiUrl = 'http://localhost:8080/api/clientes';
+  // 👉 ahora apunta al backend del servidor Ubuntu
+  private apiUrl = `${environment.apiUrl}/clientes`;
 
   constructor(private http: HttpClient) {}
 
@@ -32,3 +34,4 @@ export class ClienteService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
+

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface Pelicula {
   id?: number;
@@ -8,12 +9,13 @@ export interface Pelicula {
   genero?: string;
   anio?: number;
   disponible?: boolean;
-  imagen?: string; // ✅ campo de imagen
+  imagen?: string; // campo de imagen
 }
 
 @Injectable({ providedIn: 'root' })
 export class PeliculaService {
-  private base = 'http://localhost:8080/api/peliculas';
+  // 👉 base apuntando al backend en Ubuntu
+  private base = `${environment.apiUrl}/peliculas`;
 
   constructor(private http: HttpClient) {}
 
@@ -42,5 +44,3 @@ export class PeliculaService {
     return this.http.delete<void>(`${this.base}/${id}`);
   }
 }
-
-

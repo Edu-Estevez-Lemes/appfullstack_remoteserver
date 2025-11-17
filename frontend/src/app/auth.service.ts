@@ -17,9 +17,10 @@ interface LoginResponse {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/api/auth';
-  private currentUserSubject = new BehaviorSubject<AuthUser | null>(null);
+  // 👇 ÚNICO CAMBIO IMPORTANTE: apuntar al servidor Ubuntu
+  private apiUrl = 'http://100.72.215.29:8080/api/auth';
 
+  private currentUserSubject = new BehaviorSubject<AuthUser | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
 
   constructor(private http: HttpClient) {
